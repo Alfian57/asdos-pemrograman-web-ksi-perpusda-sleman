@@ -1,5 +1,9 @@
 <?php
 
+beforeEach(function () {
+    $this->seed();
+});
+
 test('route beranda returns success and contains navbar and heading 1', function () {
     $response = $this->get('/beranda');
 
