@@ -9,11 +9,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-50 text-gray-900 min-h-screen">
-    {{-- Navbar aplikasi --}}
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
     <x-navbar />
 
-    {{-- Slot untuk konten halaman --}}
     {{ $slot }}
 </body>
 

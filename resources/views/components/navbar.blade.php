@@ -1,80 +1,86 @@
-<nav class="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm shadow-lg shadow-black/20 border-b border-white/5">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-
-            {{-- Brand / Logo --}}
-            <a href="/beranda" class="flex items-center gap-2 group">
-                <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0 group-hover:bg-emerald-500 transition-colors duration-200">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                    </svg>
-                </div>
-                <span class="text-white font-bold text-lg tracking-tight group-hover:text-emerald-300 transition-colors duration-200">
-                    Perpusda Sleman
-                </span>
+<nav class="sticky top-0 z-50 border-b border-sky-100 bg-white/95 shadow-sm shadow-slate-900/5 backdrop-blur-xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-[4.5rem] items-center justify-between gap-4">
+            <a href="{{ route('beranda') }}" class="group inline-flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-600">
+                <img src="{{ asset('images/perpusda-sleman-logo.png') }}" alt="" aria-hidden="true" class="h-10 w-14 object-contain transition duration-200 group-hover:-rotate-3 group-hover:scale-105">
+                <span class="text-lg font-bold tracking-tight text-sky-800 transition-colors group-hover:text-sky-900 sm:text-xl">Perpusda Sleman</span>
             </a>
 
-            {{-- Nav Links --}}
-            <ul class="hidden sm:flex items-center gap-1">
-                @php
-                    $currentPath = request()->path();
-                    $links = [
-                        ['href' => '/beranda',      'label' => 'Beranda'],
-                        ['href' => '/buku',         'label' => 'Buku'],
-                        ['href' => '/tentang-kami', 'label' => 'Tentang Kami'],
-                    ];
-                @endphp
+            @php
+                $links = [
+                    ['href' => route('beranda'), 'routeName' => 'beranda', 'label' => 'Beranda'],
+                    ['href' => route('buku'), 'routeName' => 'buku', 'label' => 'Buku'],
+                    ['href' => route('tentang-kami'), 'routeName' => 'tentang-kami', 'label' => 'Tentang Kami'],
+                ];
+            @endphp
 
-                @foreach ($links as $link)
-                    @php
-                        $isActive = ('/' . $currentPath) === $link['href'];
-                    @endphp
-                    <li>
-                        <a href="{{ $link['href'] }}"
-                           class="relative px-4 py-2 text-sm font-medium rounded-md transition-colors duration-200 group
-                                  {{ $isActive
-                                      ? 'text-white bg-white/10'
-                                      : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
-                            {{ $link['label'] }}
+            <div class="hidden items-center gap-3 sm:flex">
+                <ul class="flex items-center gap-1 rounded-2xl border border-sky-100 bg-sky-50/70 p-1">
+                    @foreach ($links as $link)
+                        @php
+                            $isActive = request()->routeIs($link['routeName']);
+                        @endphp
+                        <li>
+                            <a href="{{ $link['href'] }}"
+                                class="rounded-xl px-3.5 py-2 text-sm font-medium transition duration-200 {{ $isActive ? 'bg-white text-sky-800 shadow-sm ring-1 ring-sky-100' : 'text-slate-600 hover:bg-white hover:text-sky-800' }}">
+                                {{ $link['label'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
 
-                            @if ($isActive)
-                                <span class="absolute bottom-0.5 left-4 right-4 h-0.5 rounded-full bg-emerald-400"></span>
-                            @endif
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-sky-700 transition hover:bg-sky-50 hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                            Keluar
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="rounded-xl bg-sky-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                        Masuk
+                    </a>
+                @endauth
+            </div>
 
-            {{-- Mobile menu button --}}
-            <button
-                type="button"
-                class="sm:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-colors duration-200"
+            <button type="button"
+                class="inline-flex items-center justify-center rounded-xl border border-sky-100 bg-white p-2.5 text-slate-600 shadow-sm transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:hidden"
                 aria-label="Buka menu"
-                onclick="this.closest('nav').querySelector('#mobile-menu').classList.toggle('hidden')"
-            >
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/>
+                onclick="this.closest('nav').querySelector('#mobile-menu').classList.toggle('hidden')">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
                 </svg>
             </button>
-
         </div>
     </div>
 
-    {{-- Mobile Menu --}}
-    <div id="mobile-menu" class="sm:hidden hidden border-t border-white/10 bg-gray-900">
-        <ul class="px-4 py-3 flex flex-col gap-1">
+    <div id="mobile-menu" class="hidden border-t border-sky-100 bg-white px-4 py-3 sm:hidden">
+        <ul class="mx-auto flex max-w-7xl flex-col gap-1">
             @foreach ($links as $link)
-                @php $isActive = ('/' . $currentPath) === $link['href']; @endphp
+                @php
+                    $isActive = request()->routeIs($link['routeName']);
+                @endphp
                 <li>
                     <a href="{{ $link['href'] }}"
-                       class="block px-4 py-2.5 text-sm font-medium rounded-md transition-colors duration-200
-                              {{ $isActive
-                                  ? 'text-white bg-emerald-500/20 border-l-2 border-emerald-400 pl-3.5'
-                                  : 'text-gray-400 hover:text-white hover:bg-white/5' }}">
+                        class="block rounded-xl px-4 py-3 text-sm font-medium transition duration-200 {{ $isActive ? 'bg-sky-50 text-sky-800' : 'text-slate-600 hover:bg-sky-50 hover:text-sky-800' }}">
                         {{ $link['label'] }}
                     </a>
                 </li>
             @endforeach
+            <li class="pt-1">
+                @auth
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="block w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-sky-700 transition hover:bg-sky-50 hover:text-sky-900">
+                            Keluar
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="block rounded-xl px-4 py-3 text-sm font-semibold text-sky-700 transition hover:bg-sky-50 hover:text-sky-900">
+                        Masuk
+                    </a>
+                @endauth
+            </li>
         </ul>
     </div>
 </nav>
