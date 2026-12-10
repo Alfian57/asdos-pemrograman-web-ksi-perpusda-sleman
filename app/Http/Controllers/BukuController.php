@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
-use App\Models\Genre;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -19,9 +18,7 @@ class BukuController extends Controller
 
     public function create(): View
     {
-        return view('buku.create', [
-            'genreList' => Genre::query()->orderBy('name')->get(),
-        ]);
+        return view('buku.create');
     }
 
     public function store(Request $request): RedirectResponse
@@ -30,7 +27,6 @@ class BukuController extends Controller
             'judul' => ['required', 'max:255'],
             'harga' => ['required', 'integer', 'min:0'],
             'deskripsi' => ['required', 'max:255'],
-            'genre_id' => ['required', 'exists:genres,id'],
         ]);
 
         Buku::create($data);
@@ -42,7 +38,6 @@ class BukuController extends Controller
     {
         return view('buku.edit', [
             'buku' => $buku,
-            'genreList' => Genre::query()->orderBy('name')->get(),
         ]);
     }
 
@@ -52,7 +47,6 @@ class BukuController extends Controller
             'judul' => ['required', 'max:255'],
             'harga' => ['required', 'integer', 'min:0'],
             'deskripsi' => ['required', 'max:255'],
-            'genre_id' => ['required', 'exists:genres,id'],
         ]);
 
         $buku->update($data);
