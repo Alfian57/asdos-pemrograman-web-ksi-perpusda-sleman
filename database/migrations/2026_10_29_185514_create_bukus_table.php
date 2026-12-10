@@ -16,7 +16,10 @@ return new class extends Migration
             $table->string('judul');
             $table->integer('harga');
             $table->string('deskripsi');
+            $table->unsignedBigInteger('genre_id');
             $table->timestamps();
+
+            $table->foreign('genre_id')->references('id')->on('genres');
         });
     }
 

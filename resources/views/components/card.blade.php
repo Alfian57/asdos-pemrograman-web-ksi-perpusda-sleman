@@ -19,7 +19,20 @@
 
     <div aria-hidden="true" class="my-5 h-px bg-gradient-to-r from-sky-200 via-slate-200 to-transparent"></div>
 
+    <div class="mb-3">
+        <span class="inline-flex items-center rounded-lg border border-sky-100 bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-800">
+            {{ $buku->genre?->name ?? 'Umum' }}
+        </span>
+    </div>
+
     <p class="text-sm leading-7 text-slate-600">
         {{ $buku->deskripsi }}
     </p>
+
+    <div class="mt-auto flex justify-end pt-5">
+        <a href="{{ route('buku.edit', $buku) }}"
+            class="inline-flex min-h-10 items-center rounded-lg border border-sky-200 bg-white px-3.5 py-2 text-sm font-medium text-sky-800 transition hover:border-sky-300 hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+            Edit Buku
+        </a>
+    </div>
 </article>

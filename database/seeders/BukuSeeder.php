@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Buku;
+use App\Models\Genre;
 use Illuminate\Database\Seeder;
 
 class BukuSeeder extends Seeder
@@ -66,8 +67,17 @@ class BukuSeeder extends Seeder
             ['judul' => 'The Book Thief', 'harga' => 149000, 'deskripsi' => 'Liesel mencuri dan membaca buku di Jerman Nazi, sementara keluarga asuhnya menyembunyikan seorang pria Yahudi.'],
         ];
 
+        $fiksi = Genre::query()->where('name', 'Fiksi')->firstOrFail();
+        $pengembanganDiri = Genre::query()->where('name', 'Pengembangan Diri')->firstOrFail();
+
         foreach ($books as $book) {
-            Buku::updateOrCreate(
+            $genre = $book['judul'] === 'Filosofi Teras' ? $pengembanganDiri : $fiksi;
+
+            Buku::query()
+                ->where('judul', $book['judul'])
+                ->update(['genre_id' => $genre->id]);
+
+            $genre->books()->updateOrCreate(
                 ['judul' => $book['judul']],
                 [
                     'harga' => $book['harga'],
