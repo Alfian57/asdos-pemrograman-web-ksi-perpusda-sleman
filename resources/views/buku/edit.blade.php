@@ -14,7 +14,7 @@
 
             <header class="mb-10 max-w-2xl">
                 <h1 class="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Edit Buku</h1>
-                <p class="mt-3 text-base leading-7 text-slate-600">Perbarui judul, harga, dan deskripsi buku yang
+                <p class="mt-3 text-base leading-7 text-slate-600">Perbarui informasi, Genre, dan gambar cover buku yang
                     tersimpan di koleksi Perpusda Sleman.</p>
                 <div aria-hidden="true" class="mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-sky-600 to-sky-300">
                 </div>
@@ -63,10 +63,21 @@
                     </div>
                 @endif
 
-                <form action="{{ route('buku.update', $buku->id) }}" method="POST" class="space-y-6"
+                <form action="{{ route('buku.update', $buku->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6"
                     aria-labelledby="edit-buku-form-heading">
                     @csrf
                     @method('PUT')
+
+                    @if ($buku->gambar_cover)
+                        <div class="space-y-3">
+                            <img src="{{ Storage::disk('public')->url($buku->gambar_cover) }}" alt="Cover {{ $buku->judul }}"
+                                class="aspect-[3/4] w-full max-w-xs rounded-xl border border-slate-200 object-cover">
+                            <a href="{{ route('buku.cover.download', $buku) }}"
+                                class="inline-flex min-h-10 items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                                Unduh Cover Saat Ini
+                            </a>
+                        </div>
+                    @endif
 
                     <div class="space-y-2">
                         <label for="judul" class="block text-sm font-medium text-slate-700">
@@ -114,6 +125,39 @@
                             singkat buku.</p>
                         @error('deskripsi')
                             <p id="deskripsi-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="genre_id" class="block text-sm font-medium text-slate-700">
+                            Genre Buku <span aria-hidden="true" class="text-red-600">*</span>
+                        </label>
+                        <select id="genre_id" name="genre_id" required
+                            aria-describedby="genre_id-help @error('genre_id') genre_id-error @enderror"
+                            @error('genre_id') aria-invalid="true" @enderror
+                            class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('genre_id') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+                            @foreach ($genreList as $genre)
+                                <option value="{{ $genre->id }}" @selected((string) old('genre_id', $buku->genre_id) === (string) $genre->id)>
+                                    {{ $genre->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <p id="genre_id-help" class="text-xs text-slate-500">Pilih Genre yang sesuai untuk buku.</p>
+                        @error('genre_id')
+                            <p id="genre_id-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="gambar_cover" class="block text-sm font-medium text-slate-700">Ganti Cover Buku</label>
+                        <input type="file" id="gambar_cover" name="gambar_cover"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            aria-describedby="gambar_cover-help @error('gambar_cover') gambar_cover-error @enderror"
+                            @error('gambar_cover') aria-invalid="true" @enderror
+                            class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition file:mr-4 file:rounded-md file:border-0 file:bg-sky-50 file:px-3 file:py-2 file:text-sm file:font-medium file:text-sky-700 focus:ring-4 focus:ring-sky-500/10 {{ $errors->has('gambar_cover') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+                        <p id="gambar_cover-help" class="text-xs text-slate-500">Opsional. JPG, PNG, atau WebP maksimal 2 MB. Kosongkan untuk mempertahankan cover saat ini.</p>
+                        @error('gambar_cover')
+                            <p id="gambar_cover-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 

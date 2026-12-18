@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('judul');
             $table->integer('harga');
             $table->string('deskripsi');
+            $table->string('gambar_cover')->nullable();
             $table->unsignedBigInteger('genre_id');
             $table->timestamps();
 
